@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neon Purple Mystery Boxes</title>
+  <style>
+    /* your existing CSS */
+  </style>
+</head>
+<body>
+  <h1>Neon Purple Mystery Boxes</h1>
+  <div class="container">
+    <div class="products">
+      <div class="product-card">
+        <img class="product-img" src="https://via.placeholder.com/200x150?text=Mystery+Box+1" alt="Mystery Box 1" />
+        <div class="product-name">Mystery Box 1</div>
+        <div class="product-price">$5.00</div>
+        <button class="buy-btn" onclick="buyProduct('price_YOUR_REAL_PRICE_ID_1')">Buy Now</button>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://via.placeholder.com/200x150?text=Mystery+Box+2" alt="Mystery Box 2" />
+        <div class="product-name">Mystery Box 2</div>
+        <div class="product-price">$10.00</div>
+        <button class="buy-btn" onclick="buyProduct('price_YOUR_REAL_PRICE_ID_2')">Buy Now</button>
+      </div>
+      <div class="product-card">
+        <img class="product-img" src="https://via.placeholder.com/200x150?text=Mystery+Box+3" alt="Mystery Box 3" />
+        <div class="product-name">Mystery Box 3</div>
+        <div class="product-price">$15.00</div>
+        <button class="buy-btn" onclick="buyProduct('price_YOUR_REAL_PRICE_ID_3')">Buy Now</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 Neon Purple Mystery Boxes</footer>
+
+  <!-- Stripe.js -->
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    // Replace with your own Stripe public test key from your dashboard
+    const stripe = Stripe('pk_test_YourPublishableKeyHere');
+
+    function buyProduct(priceId) {
+      stripe.redirectToCheckout({
+        lineItems: [{ price: priceId, quantity: 1 }],
+        mode: 'payment',
+        successUrl: window.location.origin + '/success.html',
+        cancelUrl: window.location.origin + '/index.html',
+      }).then(function (result) {
+        if (result.error) {
+          alert(result.error.message);
+        }
+      });
+    }
+  </script>
+</body>
+</html>
